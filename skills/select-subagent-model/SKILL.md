@@ -17,16 +17,14 @@ For this user, default to `high` effort whenever Terra is selected, including si
 
 ## Choose a model
 
-Official guidance checked on 2026-10-27:
-
 | Model | Documented fit | Starting effort |
 | --- | --- | --- |
 | GPT-6 Luna (`gpt-6-luna`) | Clear, repeatable, high-volume work; focused exploration and diagnosed small fixes appear in Codex examples | `high` is the Codex subagent starting recommendation |
 | GPT-6.1 Terra (`gpt-6.1-terra`) | Scoped code fixes, visual reasoning, computer use with a defined outcome, concise writing from supplied material | `high` for this user; OpenAI recommends starting at `medium` and increasing when quality gains justify added time and tokens (rechecked 2026-11-05) |
-| GPT-6.1 Sol (`gpt-6.1-sol`) | Ambiguous work needing planning, tool use, validation, and sustained context; the Codex starting choice for most tasks | Client default; API default is `medium` |
-| GPT-6 Astra (`gpt-6-astra`) | The most demanding reasoning, coding, research, and complete workflows | `low` is the Codex explicit-model starting recommendation; adjust for difficulty |
+| GPT-6.2 Sol (`gpt-6.2-sol`) | Everyday delegated work involving planning, tool use, and verification; the Codex starting choice for most tasks | Inherit from a GPT-6.2 Sol parent or choose effort for the assignment |
+| GPT-6.2 Astra (`gpt-6.2-astra`) | Demanding reasoning, coding, and complex professional work | Inherit from a GPT-6.2 Astra parent or choose effort for the assignment |
 
-The Codex subagent guide specifically recommends Sol and Luna; Terra's fit comes from the broader model-selection and GPT-6 guides. These baselines and examples do not establish exclusive assignments or comparative performance.
+When the parent uses GPT-6.2 Sol or GPT-6.2 Astra, the Codex subagent guide recommends inheriting its model and reasoning effort as a starting point. Adjust either setting to fit the delegated task, using the table below. Terra's fit comes from the broader model-selection and GPT-6 guides.
 
 ## Match implementation and validation to the task
 
@@ -51,7 +49,7 @@ Terra is a coding candidate for suitable tasks without images. OpenAI specifical
 
 Use only levels supported by the selected model in the current delegation tool. API defaults and supported levels can differ from Codex or ChatGPT clients. Effort labels do not establish equal capability, accuracy, time, or cost across models.
 
-Adjust the model baselines using the task table and the user's Terra/`high` default. Choose higher effort initially when the task needs substantial assumption checking or edge-case reasoning; failing at a lower level is not a prerequisite. Lower effort can fit straightforward, directly checkable work, subject to explicit user preferences. In particular, Astra's `low` baseline does not prescribe low effort for demanding correctness work. A short prompt alone does not justify lowering effort, and maximum effort on a cheaper model is not an established substitute for a more capable model.
+Adjust the model baselines using the task table and the user's Terra/`high` default. Choose higher effort initially when the task needs substantial assumption checking or edge-case reasoning; failing at a lower level is not a prerequisite. Lower effort can fit straightforward, directly checkable work, subject to explicit user preferences. A short prompt alone does not justify lowering effort, and maximum effort on a cheaper model is not an established substitute for a more capable model.
 
 Higher effort can improve quality but does not guarantee it. Reserve `xhigh` or `max` for especially demanding reasoning. Use `none` or `minimal` only when supported and suitable for a simple operation. Use `ultra` only when supported, respecting delegation rules and added usage. Extra reasoning cannot replace missing evidence or tools.
 
@@ -77,12 +75,12 @@ Supply acceptance criteria and raw artifacts for independent assessment. Require
 
 ## Sources and freshness
 
-Terra-specific guidance rechecked on 2026-11-05 against the model-selection guide, GPT-6 guide, Terra model page, and Codex subagent guide below. OpenAI supports `high` for Terra, but recommends `medium` as its starting point. This skill's Terra/`high` default is the user's accuracy preference; the documentation does not establish a quality gain for every task. The Codex subagent guide continues to give model starting recommendations for Sol and Luna without a separate Terra prescription.
+GPT-6.2 Sol and GPT-6.2 Astra guidance checked on 2026-12-01 against the Codex subagent guide and API model pages below. Terra-specific guidance rechecked on 2026-11-05 against the model-selection guide, GPT-6 guide, Terra model page, and Codex subagent guide. OpenAI recommends starting Terra at `medium`. This skill defaults to `high` for Terra to reflect the user's accuracy preference.
 
 - [Codex subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents#choosing-models-and-reasoning): delegation, model starting points, effort, and examples.
 - [Model-selection guide](https://developers.openai.com/api/docs/guides/model-selection): Terra's scoped coding role and quality, cost, and latency comparisons.
 - [GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model): family capabilities and Terra's medium starting effort.
 - [Reasoning guide](https://developers.openai.com/api/docs/guides/reasoning): model-dependent settings and reasoning-token trade-offs.
-- API model pages for [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), [Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), and [Astra](https://developers.openai.com/api/docs/models/gpt-6-astra): identifiers, API settings, and specifications.
+- API model pages for [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), and [Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra): identifiers, API settings, and specifications.
 
 Recheck relevant official pages when asked for current guidance, available models change, or dated guidance conflicts with the runtime. Reuse verified guidance within the same task. If current verification is unavailable, disclose the dated basis and follow the current tool's actual capabilities.
