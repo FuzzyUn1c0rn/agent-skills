@@ -20,11 +20,11 @@ For this user, default to `high` effort whenever Terra is selected, including si
 | Model | Documented fit | Starting effort |
 | --- | --- | --- |
 | GPT-6 Luna (`gpt-6-luna`) | Clear, repeatable, high-volume work; focused exploration and diagnosed small fixes appear in Codex examples | `high` is the Codex subagent starting recommendation |
-| GPT-6.1 Terra (`gpt-6.1-terra`) | Scoped code fixes, visual reasoning, computer use with a defined outcome, concise writing from supplied material | `high` for this user; OpenAI recommends starting at `medium` and increasing when quality gains justify added time and tokens (rechecked 2026-11-05) |
+| GPT-6.1 Terra (`gpt-6.1-terra`) | Scoped code fixes, visual reasoning, computer use with a defined outcome, concise writing from supplied material | `high` for this user. OpenAI's model-selection guide suggests `medium` for routine Terra tasks. |
 | GPT-6.2 Sol (`gpt-6.2-sol`) | Everyday delegated work involving planning, tool use, and verification; the Codex starting choice for most tasks | Inherit from a GPT-6.2 Sol parent or choose effort for the assignment |
-| GPT-6.2 Astra (`gpt-6.2-astra`) | Demanding reasoning, coding, and complex professional work | Inherit from a GPT-6.2 Astra parent or choose effort for the assignment |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | Demanding reasoning, coding, and complex professional work | Inherit from a GPT-6.3 Astra parent or choose effort for the assignment |
 
-When the parent uses GPT-6.2 Sol or GPT-6.2 Astra, the Codex subagent guide recommends inheriting its model and reasoning effort as a starting point. Adjust either setting to fit the delegated task, using the table below. Terra's fit comes from the broader model-selection and GPT-6 guides.
+When the parent uses GPT-6.2 Sol or GPT-6.3 Astra, the Codex subagent guide recommends inheriting its model and reasoning effort as a starting point. Adjust either setting to fit the delegated task, using the table below. Terra's fit comes from the broader model-selection and GPT-6 guides.
 
 ## Match implementation and validation to the task
 
@@ -53,6 +53,8 @@ Adjust the model baselines using the task table and the user's Terra/`high` defa
 
 Higher effort can improve quality but does not guarantee it. Reserve `xhigh` or `max` for especially demanding reasoning. Use `none` or `minimal` only when supported and suitable for a simple operation. Use `ultra` only when supported, respecting delegation rules and added usage. Extra reasoning cannot replace missing evidence or tools.
 
+Consider GPT-6.3 Astra's Persistent mode for a long-running assignment that needs repeated iteration or monitoring and has a clear stopping condition. Use `persistent` only when the current delegation tool supports it for the selected model and the task's usage budget allows it. Persistent mode can use substantially more tokens. In the Responses API, omit fixed reasoning effort when enabling persistent reasoning.
+
 ## Prefer Terra for visual verification and defined desktop workflows
 
 Prefer Terra/`high` for delegated visual verification and clearly defined desktop or browser workflows. This includes an independent agent that inspects a developing UI, reports evidence to an implementer, and rechecks corrections. Use the task table for unusually demanding comparisons. This selection reflects the user's preference and applies Terra's documented strengths; it is not a benchmark ranking. Choose another model when Terra lacks the required tools or when unresolved requirements and broader reasoning dominate the assignment.
@@ -67,7 +69,7 @@ Supply acceptance criteria and raw artifacts for independent assessment. Require
 
 ## Apply and evaluate
 
-- Check available model identifiers, effort levels, required tools, and context-inheritance rules before spawning. Where supported, pass the chosen model and effort explicitly; account for saved agent settings that may override them. A fresh context needs the task, constraints, necessary evidence, and success criteria. Keep evidence sufficient and reports concise to avoid unnecessary repeated context and output.
+- Check available model identifiers, effort levels, required tools, and context-inheritance rules before spawning. To inherit both settings in Codex, omit the model and effort overrides and check whether saved agent settings supply either value. If you select a model explicitly and leave effort unset, Codex uses the selected model's default effort when no effort is configured. Pass the intended effort explicitly when overriding that default. A fresh context needs the task, constraints, necessary evidence, and success criteria. Keep evidence sufficient and reports concise to avoid unnecessary repeated context and output.
 - If an explicit model is unavailable, distinguish a preference from a hard requirement. Disclose a supported substitution consistent with a preference; ask before proceeding when substitution would violate a hard requirement. Apply the same rule to effort or budget constraints.
 - Verify the result against the task: relevant regression checks for code, rendered behavior for UI changes, saved records for computer use, and facts, qualifications, and audience fit for writing. Follow the project's verification requirements.
 - Before escalating after failure, determine whether missing inputs, unavailable tools, or unclear scope caused it. Repair those causes first; use more effort or a stronger suitable model when reasoning or capability is the limitation. A failed check alone does not establish that limitation.
@@ -75,12 +77,9 @@ Supply acceptance criteria and raw artifacts for independent assessment. Require
 
 ## Sources and freshness
 
-GPT-6.2 Sol and GPT-6.2 Astra guidance checked on 2026-12-01 against the Codex subagent guide and API model pages below. Terra-specific guidance rechecked on 2026-11-05 against the model-selection guide, GPT-6 guide, Terra model page, and Codex subagent guide. OpenAI recommends starting Terra at `medium`. This skill defaults to `high` for Terra to reflect the user's accuracy preference.
+Checked on 2026-12-12. Recheck the relevant OpenAI guidance when asked for current recommendations, when the available models change, or when documented behavior conflicts with the runtime. Use the current tool's model and effort list for actual availability. If current documentation is unavailable, state when the guidance was last verified.
 
-- [Codex subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents#choosing-models-and-reasoning): delegation, model starting points, effort, and examples.
-- [Model-selection guide](https://developers.openai.com/api/docs/guides/model-selection): Terra's scoped coding role and quality, cost, and latency comparisons.
-- [GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model): family capabilities and Terra's medium starting effort.
-- [Reasoning guide](https://developers.openai.com/api/docs/guides/reasoning): model-dependent settings and reasoning-token trade-offs.
-- API model pages for [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), and [Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra): identifiers, API settings, and specifications.
-
-Recheck relevant official pages when asked for current guidance, available models change, or dated guidance conflicts with the runtime. Reuse verified guidance within the same task. If current verification is unavailable, disclose the dated basis and follow the current tool's actual capabilities.
+- [Codex subagent guide](https://learn.chatgpt.com/docs/agent-configuration/subagents#choosing-models-and-reasoning) covers model selection, effort, and inheritance.
+- [OpenAI model-selection guide](https://learn.chatgpt.com/docs/model-selection) covers task fit and example effort levels.
+- [Codex long-running work guide](https://learn.chatgpt.com/docs/long-running-work?surface=app) covers Persistent mode and its usage trade-offs.
+- [GPT-6.3 Astra API model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) covers the API identifier, fixed reasoning effort, and persistent reasoning.
