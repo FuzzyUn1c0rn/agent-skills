@@ -67,6 +67,14 @@ Choose settings from the task table for independently testing assumptions, findi
 
 Supply acceptance criteria and raw artifacts for independent assessment. Require evidence-backed findings, distinguish defects from unresolved concerns, and permit clean reviews. Model diversity alone does not establish independence. This guidance selects settings for authorized review; it does not require extra agents or duplicate review rounds.
 
+## Name the subagent
+
+For each new subagent, use `Model | Effort | Description` as its display name. Start with the model's full display name, follow it with the reasoning effort in title case, and end with a short description of the assignment. For example, `GPT-6.3 Astra | High | Review regressions`.
+
+Use the model and effort that will apply to the child, including known inherited or default values. If an inherited value cannot be determined, use `Inherited model` or `Inherited effort` for that segment. If a model default applies and its effort is unknown, use `Default effort`. Keep the selected spawn settings independent of the name formatting.
+
+Use the full format when the spawn tool accepts a free-form display name. If it only accepts a restricted `task_name`, keep the same order and adapt it to the allowed characters, for example `gpt_6_3_astra_high_review_regressions`. Use the readable format when referring to the agent in user-facing updates.
+
 ## Apply and evaluate
 
 - Check available model identifiers, effort levels, required tools, and context-inheritance rules before spawning. To inherit both settings in Codex, omit the model and effort overrides and check whether saved agent settings supply either value. If you select a model explicitly and leave effort unset, Codex uses the selected model's default effort when no effort is configured. Pass the intended effort explicitly when overriding that default. A fresh context needs the task, constraints, necessary evidence, and success criteria. Keep evidence sufficient and reports concise to avoid unnecessary repeated context and output.
