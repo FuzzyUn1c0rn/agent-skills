@@ -69,7 +69,7 @@ Supply acceptance criteria and raw artifacts for independent assessment. Require
 
 ## Name the subagent
 
-For each new subagent, use `Model | Effort | Description` as its display name. Start with the model's full display name, follow it with the reasoning effort in title case, and end with a short description of the assignment. For example, `GPT-6.3 Astra | High | Review regressions`.
+For each new subagent, use `<Model> <effort> <description>` as its display name. Start with the model's full display name, follow it with the reasoning effort in title case, and end with a short description of the assignment. For example, `Gpt 6 3 astra high review regressions`.
 
 Use the model and effort that will apply to the child, including known inherited or default values. If an inherited value cannot be determined, use `Inherited model` or `Inherited effort` for that segment. If a model default applies and its effort is unknown, use `Default effort`. Keep the selected spawn settings independent of the name formatting.
 
