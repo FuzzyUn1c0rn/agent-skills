@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explain Code"
+  short_description: "Trace code behavior, assumptions and security implications"
