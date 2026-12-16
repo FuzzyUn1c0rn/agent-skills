@@ -1,0 +1,6 @@
+interface:
+  display_name: "Improve Agent Environment"
+  short_description: "Assess and improve repositories for agent workflows"
+
+policy:
+  allow_implicit_invocation: false
