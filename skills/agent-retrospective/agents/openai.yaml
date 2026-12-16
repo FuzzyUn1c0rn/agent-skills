@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Retrospective"
+  short_description: "Review agent runs and identify workflow improvements"
+
+policy:
+  allow_implicit_invocation: false
