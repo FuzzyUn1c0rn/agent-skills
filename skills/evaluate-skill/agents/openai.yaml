@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evaluate Skill"
+  short_description: "Compare skill behavior, regressions and cost"
+
+policy:
+  allow_implicit_invocation: false
